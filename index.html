@@ -2,169 +2,239 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MedCase AI — Clinical Simulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCase AI — симулятор клинического мышления</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#0b1220;
- color:#edf3ff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;
- background:#111e32;
- border-bottom:1px solid #263b55;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:23px;font-weight:bold;color:#58d6bd}
-.tag{font-size:12px;color:#9eafc7}
-main{max-width:950px;margin:35px auto;padding:18px}
-h1{font-size:34px;margin-bottom:10px}
-.subtitle{color:#a8b8ce;line-height:1.6}
-.card{
- background:#142238;
- border:1px solid #2b405d;
- border-radius:16px;
- padding:23px;
- margin-top:25px;
-}
-.label{color:#58d6bd;font-size:12px;font-weight:bold}
-h2{font-size:22px}
-.vitals{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.vital{
- background:#1b2d46;
- padding:15px;
- border-radius:10px;
-}
-.vital small{display:block;color:#a8b8ce}
-button{
- display:block;
- width:100%;
- padding:15px;
- margin-top:12px;
- border-radius:10px;
- border:1px solid #385472;
- background:#1b304b;
- color:white;
- font-size:15px;
- text-align:left;
- cursor:pointer;
-}
-button:hover{border-color:#58d6bd}
-#result{
- margin-top:18px;
- padding:15px;
- border-radius:10px;
- background:#203b42;
- display:none;
- line-height:1.6;
-}
-footer{text-align:center;color:#8293aa;padding:30px}
-@media(max-width:500px){
- h1{font-size:27px}
- .card{padding:17px}
-}
+:root{color-scheme:dark;--bg:#081620;--panel:#0f2330;--line:#1f4052;--text:#e4f0f2;--mut:#93adb8;--acc:#54d6c2;--ok:#7bd88f;--warn:#f0b95a;--bad:#ff7b72}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px max(16px,calc((100% - 960px)/2));border-bottom:1px solid var(--line)}
+.logo{font-size:1.3rem;font-weight:700}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+main{max-width:992px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15;margin-bottom:8px}
+h2{font-size:1.3rem;margin:24px 0 10px}
+h3{font-size:1.05rem;margin:18px 0 6px;color:var(--acc)}
+p{margin-bottom:8px;max-width:75ch}
+.mut{color:var(--mut)}
+ul,ol{padding-left:22px}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;transition:.2s}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button.on{border-color:var(--acc);background:#143b42}
+button.main{background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:700;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px}
+.grid button{text-align:left}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+svg{width:100%;height:56px;margin:8px 0;stroke:var(--acc);fill:none;stroke-width:2}
+svg path{stroke-dasharray:1400;animation:ecg 3s ease-out}
+@keyframes ecg{from{stroke-dashoffset:1400}}
+@keyframes in{from{opacity:0}}
+main>section{animation:in .35s}
+.res{border-left:3px solid var(--acc);padding:6px 12px;margin-top:8px;animation:in .35s}
+.score{font-size:3rem;font-weight:700;color:var(--acc)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:16px;border-top:1px solid var(--line)}
+header{position:sticky;top:0;background:#081620f2;z-index:2}
+.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.mon div{background:#040d13;padding:8px 12px;font-size:.8rem;color:var(--mut)}
+.mon b{display:block;font-size:1.5rem;color:var(--ok);font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:6px;margin-top:12px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:.3s}.steps i.on{background:var(--acc)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 14px}.bar span{display:block;height:100%;background:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">✚ MedCase AI</div>
- <div class="tag">CLINICAL SIMULATOR v0.1</div>
+<div class="logo">MedCase AI</div>
+<nav>
+<button data-go="home">Cases</button>
+<button data-go="progress">My Progress</button>
+<button data-go="about">About Project</button>
+</nav>
 </header>
-
-<main>
- <h1>Clinical reasoning starts here.</h1>
- <p class="subtitle">
- Interactive clinical case simulator for medical students.
- Learn to examine patients, interpret findings and develop
- clinical thinking.
- </p>
-
- <section class="card">
-  <div class="label">CASE 001 · INTERNAL MEDICINE</div>
-  <h2>Fever, cough and dyspnea</h2>
-
-  <p>
-  A 54-year-old patient presents with fever, cough and
-  increasing shortness of breath for three days.
-  </p>
-
-  <h3>Vital signs</h3>
-  <div class="vitals">
-   <div class="vital">
-    <small>Temperature</small>
-    <strong>38.4 °C</strong>
-   </div>
-   <div class="vital">
-    <small>Heart rate</small>
-    <strong>104/min</strong>
-   </div>
-   <div class="vital">
-    <small>Respiratory rate</small>
-    <strong>24/min</strong>
-   </div>
-   <div class="vital">
-    <small>Blood pressure</small>
-    <strong>126/78</strong>
-   </div>
-  </div>
-
-  <h3>Question 1</h3>
-  <p>What is the most appropriate first step?</p>
-
-  <button onclick="answer(1)">
-   A. Assess ABC, oxygen saturation and clinical stability.
-  </button>
-
-  <button onclick="answer(2)">
-   B. Immediately order a CT scan.
-  </button>
-
-  <button onclick="answer(3)">
-   C. Start antibiotics without examination.
-  </button>
-
-  <div id="result"></div>
- </section>
-
- <section class="card">
-  <div class="label">LEARNING MODULES</div>
-  <h2>Clinical training pathway</h2>
-  <p>01 — History taking</p>
-  <p>02 — Physical examination</p>
-  <p>03 — Laboratory diagnostics</p>
-  <p>04 — Instrumental diagnostics</p>
-  <p>05 — Differential diagnosis</p>
-  <p>06 — Clinical reasoning assessment</p>
- </section>
-</main>
-
-<footer>
- MedCase AI · Open-source medical education project
- <br>Educational prototype — not for real clinical decisions.
-</footer>
-
+<main id="app" aria-live="polite"></main>
+<footer>Образовательный симулятор. Не предназначен для диагностики и лечения реальных пациентов.</footer>
 <script>
-function answer(n){
- const r=document.getElementById("result");
- r.style.display="block";
+"use strict";
+/* ДАННЫЕ. tests: [название, результат, тип]: 1 — ключевое, 0 — лишнее, -1 — вредное/опасная задержка, 2 — допустимое.
+   dx и tx: первый вариант правильный (на экране варианты перемешиваются). */
+const CASES=[
+{spec:"Internal Medicine",title:"Юноша с рвотой и глубоким дыханием",
+c:"19 лет. Жажда, полиурия 2 недели; сегодня рвота и боль в животе.",
+h:"Похудел на 6 кг. Диабет ранее не диагностирован. 5 дней назад перенёс ОРВИ.",
+e:"Сонлив. АД 100/60, ЧСС 118, ЧДД 28 (Куссмауля), t 37,1 °C. Сухие слизистые, запах ацетона.",
+tests:[["Глюкоза плазмы","27 ммоль/л",1],["β-гидроксибутират","6,1 ммоль/л",1],["Газы крови","pH 7,12; HCO₃⁻ 9 ммоль/л; pCO₂ 22 мм рт. ст.",1],["Электролиты","Na⁺ 131, K⁺ 5,2, Cl⁻ 96 ммоль/л; анионный разрыв 26",1],["HbA1c","11,8 %",2],["КТ живота","Без хирургической патологии",0],["Онкомаркеры","В пределах нормы",0]],
+dx:["Диабетический кетоацидоз","Гиперосмолярное гипергликемическое состояние","Острый панкреатит","Лактат-ацидоз"],
+tx:["0,9 % NaCl, затем инсулин в/в 0,1 ЕД/кг/ч под контролем K⁺; глюкоза при снижении гликемии","Сразу болюс инсулина без инфузии жидкости","Рутинно гидрокарбонат натрия и инсулин подкожно","Наблюдение и пероральная регидратация"],
+seq:["ABC, венозный доступ, мониторинг","Глюкоза, кетоны, газы крови, электролиты","Изотоническая инфузия","K⁺: при < 3,5 ммоль/л сначала восполнить, инсулин отложить","Инсулин 0,1 ЕД/кг/ч; декстроза при глюкозе < ~14 ммоль/л","Поиск провоцирующего фактора; переход на п/к инсулин после разрешения кетоацидоза"],
+path:[["Молекулярный","Дефицит инсулина и избыток глюкагона: активность PKA в адипоцитах растёт, ATGL и гормончувствительная липаза расщепляют триацилглицеролы. В печени падает уровень малонил-КоА, снимается торможение CPT-I, усиливается β-окисление. Избыток ацетил-КоА идёт через ГМГ-КоА-синтазу 2 в кетоновые тела."],["Клеточный","GLUT4 не встраивается в мембрану миоцитов и адипоцитов; гепатоцит усиливает глюконеогенез и гликогенолиз."],["Органный и системный","Глюкоза превышает реабсорбционную способность SGLT: осмотический диурез, гиповолемия. Кетокислоты расходуют HCO₃⁻; хеморецепторы вызывают дыхание Куссмауля. K⁺ выходит из клеток: в плазме норма или избыток при общем дефиците."],["Клиника","Инфузия восстанавливает перфузию. Инсулин подавляет липолиз и кетогенез, но загоняет K⁺ в клетки, поэтому K⁺ контролируют."]]},
+{spec:"Surgery",title:"Боль, сместившаяся вправо вниз",
+c:"22 года, мужчина. 14 часов боли в животе, тошнота, нет аппетита.",
+h:"Боль началась в эпигастрии, затем переместилась в правую подвздошную область.",
+e:"t 37,8 °C, ЧСС 96, АД 120/75. Болезненность в точке Мак-Бёрнея; симптомы Щёткина—Блюмберга и Ровзинга положительны.",
+tests:[["Общий анализ крови","Лейкоциты 14,8×10⁹/л, нейтрофилёз",1],["УЗИ брюшной полости","Несжимаемый отросток 9 мм, аппендиколит",1],["Анализ мочи","Без патологии",1],["КТ живота","Острый аппендицит без перфорации",2],["ФГДС","Без патологии",0],["Колоноскопия","Отменена: риск перфорации при остром воспалении",-1]],
+dx:["Острый аппендицит","Правосторонняя почечная колика","Мезаденит","Обострение болезни Крона"],
+tx:["Антибиотикопрофилактика и лапароскопическая аппендэктомия","Обезболить и отпустить домой","Только антибиотики амбулаторно","Очистительная клизма и слабительное"],
+seq:["Осмотр и гемодинамика","Анализы крови и мочи","УЗИ; при сомнении КТ","Инфузия, анальгезия, антибиотикопрофилактика","Аппендэктомия"],
+path:[["Молекулярный и клеточный","Повреждённый эпителий и макрофаги выделяют IL-1β, TNF, IL-8; нейтрофилы мигрируют в стенку. PGE₂ в гипоталамусе повышает установочную точку температуры."],["Органный","Обструкция просвета при сохранённой секреции слизи повышает давление: нарушаются венозный, затем артериальный отток и приток, возникают ишемия и бактериальная инвазия."],["Системный","Сначала висцеральная боль (афференты около T10, проекция к пупку и эпигастрию), затем соматическая боль от париетальной брюшины."],["Расхождение источников","WSES (2020) допускает антибиотикотерапию при отдельных неосложнённых случаях без аппендиколита. Здесь аппендиколит повышает риск неудачи, поэтому показана операция."]]},
+{spec:"Cardiology",title:"Давящая боль за грудиной",
+c:"58 лет, мужчина. 40 минут давящей боли за грудиной, холодный пот.",
+h:"Гипертензия, курение 30 пачка-лет.",
+e:"АД 95/60, ЧСС 54. Набухшие шейные вены, в лёгких чисто.",
+tests:[["ЭКГ в 12 отведениях","Элевация ST в II, III, aVF; реципрокная депрессия в I, aVL",1],["Правые грудные отведения","Элевация ST в V4R",1],["Тропонин","Повышен; его ожидание не должно задерживать реперфузию",2],["ЭхоКГ у постели","Гипокинез нижней стенки и правого желудочка",2],["Нагрузочный тест","Противопоказан при остром инфаркте",-1],["Рентген грудной клетки","Без особенностей",0]],
+dx:["Нижний STEMI с вовлечением правого желудочка","Расслоение аорты","Острый перикардит","ТЭЛА"],
+tx:["Аспирин + ингибитор P2Y12 + антикоагулянт, экстренное ЧКВ; без нитратов, осторожная инфузия","Нитроглицерин и фуросемид в/в","Ждать повторный тропонин через 3 часа","Бета-блокатор в/в и плановая коронарография"],
+seq:["Мониторинг и готовность к дефибрилляции","ЭКГ в первые 10 минут","Отведения V4R","Антитромботическая терапия","ЧКВ (если недоступно в пределах 120 минут, фибринолиз при отсутствии противопоказаний)"],
+path:[["Молекулярный","Разрыв бляшки открывает тканевой фактор и коллаген; тромбин и агрегация тромбоцитов закрывают артерию. Дефицит АТФ нарушает работу Na⁺/K⁺-АТФазы и SERCA."],["Клеточный","Перегрузка Ca²⁺ активирует кальпаины и открывает митохондриальную пору; при продолжающейся ишемии начинается некроз."],["Органный","Токи повреждения дают смещение ST. Ишемизированный правый желудочек зависит от преднагрузки: нитраты и диуретики резко снижают сердечный выброс."],["Системный","Брадикардия связана с вагусными влияниями (рефлекс Бецольда—Яриша) и ишемией АВ-узла."]]},
+{spec:"Neurology",title:"Внезапная слабость и потеря речи",
+c:"67 лет, женщина. Правосторонняя слабость и нарушение речи, начало 1,5 часа назад.",
+h:"Фибрилляция предсердий; антикоагулянты не принимает.",
+e:"АД 170/95, ЧСС 104, неритмичный. Афазия, правосторонний гемипарез, отклонение взора влево. NIHSS 16.",
+tests:[["Глюкоза капиллярная","6,4 ммоль/л",1],["КТ головы без контраста","Кровоизлияния нет",1],["КТ-ангиография","Окклюзия M1 левой средней мозговой артерии",1],["ЭКГ","Фибрилляция предсердий",2],["МРТ (DWI)","Ограничение диффузии; занимает дополнительное время",2],["Люмбальная пункция","Не показана, задерживает реперфузию и мешает тромболизису",-1],["ЭЭГ","Замедление слева",0]],
+dx:["Ишемический инсульт в бассейне левой СМА","Внутримозговое кровоизлияние","Паралич Тодда","Гипогликемия"],
+tx:["Внутривенный тромболизис (АД ниже 185/110) и механическая тромбэктомия","Аспирин и плановая госпитализация","Немедленно снизить АД до 120/80","Сразу лечебная доза гепарина"],
+seq:["ABC, время «последний раз здоров»","Глюкоза","КТ без контраста","КТ-ангиография","Тромболизис в окне 4,5 часа","Тромбэктомия, инсультный блок"],
+path:[["Молекулярный","Дефицит АТФ останавливает ионные насосы, деполяризация высвобождает глутамат; NMDA-рецепторы пропускают Ca²⁺, активируются протеазы и образуются активные формы кислорода."],["Клеточный и тканевый","Натрий и вода накапливаются в клетке (цитотоксический отёк). Ядро инфаркта гибнет быстро, пенумбра ещё жизнеспособна."],["Системный","Тромб из левого предсердия эмболизирует СМА: контралатеральный гемипарез, афазия при поражении доминантного полушария."],["Клиника","Алтеплаза или тенектеплаза превращают плазминоген в плазмин; выбор зависит от действующего локального протокола."]]},
+{spec:"Pulmonology",title:"Одышка после перелома",
+c:"45 лет, женщина. Внезапная одышка и плевральная боль.",
+h:"10 дней назад перелом лодыжки, иммобилизация. Принимает эстрогенсодержащие контрацептивы.",
+e:"ЧСС 112, ЧДД 24, АД 118/76, SpO₂ 91 %. Голень отёчна и болезненна.",
+tests:[["КТ-ангиография лёгких","Тромбы в обеих долевых артериях",1],["Тропонин и NT-proBNP","Повышены",1],["ЭхоКГ","Дилатация и дисфункция правого желудочка",1],["ЭКГ","Синусовая тахикардия, S1Q3T3",2],["УЗИ вен ног","Проксимальный тромбоз",2],["D-димер","Повышен; при высокой клинической вероятности не нужен",0],["Спирометрия","Не выполнима, задерживает диагностику",-1]],
+dx:["ТЭЛА промежуточно-высокого риска","ТЭЛА высокого риска","Внебольничная пневмония","Спонтанный пневмоторакс"],
+tx:["Антикоагуляция (НМГ или DOAC), мониторинг, реперфузия при декомпенсации","Рутинный системный тромболизис всем","Антибиотики и жаропонижающие","Только компрессионный трикотаж"],
+seq:["Кислород, гемодинамика","Оценка вероятности (Wells)","Антикоагулянт без задержки при высокой вероятности","КТ-ангиография","Стратификация: тропонин, ЭхоКГ","Наблюдение, отмена эстрогенов"],
+path:[["Молекулярный","Триада Вирхова: стаз, повреждение, гиперкоагуляция. Эстрогены повышают факторы II, VII, X и фибриноген, снижают антитромбин и протеин S."],["Органный","Обструкция и вазоконстрикторы (тромбоксан A₂, серотонин) повышают лёгочное сосудистое сопротивление; растёт постнагрузка правого желудочка."],["Системный","Нарушение V/Q вызывает гипоксемию; смещение перегородки уменьшает наполнение левого желудочка."],["Расхождение источников","Категория дана по ESC 2019. AHA/ACC 2026 использует другую классификацию (категории A–E)."]]},
+{spec:"Gastroenterology",title:"Опоясывающая боль в эпигастрии",
+c:"49 лет, женщина. Сильная боль в эпигастрии с иррадиацией в спину, рвота.",
+h:"Приступы боли после жирной пищи. Алкоголь почти не употребляет.",
+e:"ЧСС 104, АД 125/80, t 37,4 °C. Болезненность в эпигастрии, ИМТ 32.",
+tests:[["Липаза","1200 Ед/л (норма до 60)",1],["Печёночные пробы","АЛТ 210 Ед/л, билирубин 28 мкмоль/л",1],["УЗИ брюшной полости","Конкременты в желчном пузыре, холедох не расширен",1],["СРБ, мочевина, кальций","СРБ 60 мг/л; остальное без отклонений",2],["КТ в первые часы","Отёк железы; тактику не меняет",0],["Экстренная ЭРХПГ","Нет холангита и обструкции: риск без пользы",-1]],
+dx:["Острый билиарный панкреатит","Перфорация язвы","Острый холецистит","Нижний инфаркт миокарда"],
+tx:["Умеренная целевая инфузия Рингера лактата, анальгезия, раннее питание, холецистэктомия в ту же госпитализацию","Агрессивная инфузия и длительный голод","Профилактические антибиотики всем","ЭРХПГ всем пациентам"],
+seq:["Оценка гемодинамики и органной дисфункции","Липаза, печёночные пробы","УЗИ","Инфузия и анальгезия","Раннее энтеральное питание","Холецистэктомия при лёгком течении"],
+path:[["Молекулярный и клеточный","Устойчивое повышение Ca²⁺ в ацинарной клетке; катепсин B внутри вакуолей активирует трипсиноген. Параллельно активируется NF-κB."],["Органный","Камень временно перекрывает ампулу; ферменты повреждают ткань, возникают отёк и жировой некроз."],["Системный","Цитокины повышают проницаемость капилляров: потеря жидкости, возможны ОРДС и повреждение почек."],["Данные","Исследование WATERFALL (2022): агрессивная инфузия увеличила перегрузку жидкостью без улучшения исходов."]]},
+{spec:"Emergency Medicine",title:"Коллапс после инъекции",
+c:"30 лет, мужчина. Через 5 минут после инъекции антибиотика: зуд, осиплость, удушье.",
+h:"Ранее была сыпь на пенициллин.",
+e:"Крапивница, отёк языка, стридор, хрипы. АД 75/40, ЧСС 130, SpO₂ 88 %.",
+tests:[["ABCDE и мониторинг","Обструкция дыхательных путей, бронхоспазм, шок",1],["Триптаза сыворотки","Взята без задержки лечения; результат будет позже",2],["Рентген грудной клетки","Задерживает помощь",-1],["Кожная проба на аллерген","Опасна в острой фазе",-1],["Общий анализ крови","Неинформативен сейчас",0]],
+dx:["Анафилактический шок","Вазовагальный обморок","Приступ бронхиальной астмы","Септический шок"],
+tx:["Адреналин 0,5 мг в/м в бедро сразу, повтор через 5 минут при необходимости; кислород, инфузия","Сначала глюкокортикоид в/в и ждать эффекта","Только антигистаминный препарат","Сальбутамол ингаляционно и наблюдение"],
+seq:["Прекратить введение препарата, позвать помощь","Адреналин в/м","Положение лёжа, кислород, дыхательные пути","Болюс кристаллоидов","Повтор адреналина; при рефрактерности инфузия","Наблюдение из-за риска двухфазной реакции"],
+path:[["Молекулярный","Аллерген сшивает IgE на FcεRI; каскад Syk → PLCγ → IP₃ → Ca²⁺ вызывает дегрануляцию. Для лекарств возможен и не-IgE путь (MRGPRX2)."],["Клеточный","Тучные клетки выделяют гистамин, триптазу; синтезируют PGD₂, LTC₄, PAF."],["Системный","Вазодилатация и капиллярная утечка дают шок; бронхоспазм и отёк гортани дают гипоксию."],["Механизм лечения","Адреналин: α₁ сужает сосуды, β₁ усиливает сердечный выброс, β₂ через Gs–цАМФ расслабляет бронхи и тормозит дегрануляцию."]]}
+];
+const LEVELS={Beginner:{extra:99,mult:.5,note:"Без лимита исследований, видно число ключевых."},Intermediate:{extra:3,mult:1,note:"Лимит: ключевые + 3."},Advanced:{extra:1,mult:1.5,note:"Лимит: ключевые + 1."},Expert:{extra:0,mult:2,note:"Ровно столько исследований, сколько ключевых; двойные штрафы."}};
+const KEY="medcase-progress-v1";
+const app=document.getElementById("app");
+let spec=CASES[0].spec,level="Beginner",run=null,memory=[];
 
- if(n===1){
-  r.innerHTML="<strong>Correct!</strong><br>First assess airway, breathing and circulation, measure oxygen saturation and determine whether the patient is stable. Then proceed to focused history and physical examination.";
- }else{
-  r.innerHTML="<strong>Not quite.</strong><br>Before ordering investigations or starting treatment, assess the patient's immediate clinical stability and vital functions.";
- }
-}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return Array.isArray(d)?d:memory}catch(e){return memory}}
+function save(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const btns=(items,act,sel)=>items.map(([v,l])=>`<button data-act="${act}" data-v="${v}" class="${v===sel?"on":""}" aria-pressed="${v===sel}">${l}</button>`).join("");
+function show(html){app.innerHTML=`<section>${html}</section>`}
+
+function home(){show(`<h1>Тренируйте клиническое мышление</h1>
+<p class="mut">Соберите данные, выберите исследования, поставьте диагноз и определите тактику.</p>
+<svg viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34H150l12-8 12 8h28l8 8 11-38 11 48 9-18h42q18-18 36 0h281"/></svg>
+<h2>Раздел</h2><div class="grid">${btns(CASES.map(c=>[c.spec,c.spec]),"spec",spec)}</div>
+<h2>Сложность</h2><div class="grid">${btns(Object.keys(LEVELS).map(l=>[l,l]),"level",level)}</div>
+<p class="mut">${LEVELS[level].note}</p>
+<button class="main" data-act="start">Start Clinical Case</button>${run&&!run.done?` <button data-act="resume">Вернуться к незавершённому случаю</button>`:""}`)}
+
+function start(){const c=CASES.find(x=>x.spec===spec);
+run={c,level,t0:Date.now(),order:[],steps:shuffle(c.seq.map((x,i)=>i)),picked:[],dx:null,tx:null,done:false,tests:shuffle(c.tests),dxs:shuffle(c.dx),txs:shuffle(c.tx)};caseView();scrollTo(0,0)}
+
+const VIT=[["АД",/АД (\d+\/\d+)/],["ЧСС",/ЧСС (\d+)/],["ЧДД",/ЧДД (\d+)/],["SpO₂, %",/SpO₂ (\d+)/],["t, °C",/t (\d+,\d)/]];
+const monitor=e=>`<div class="mon">${VIT.map(([n,re])=>{const m=e.match(re);return m?`<div>${n}<b>${m[1]}</b></div>`:""}).join("")}</div>`;
+const clock=()=>{const s=Math.floor((Date.now()-run.t0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+setInterval(()=>{const el=document.getElementById("clock");if(el&&run)el.textContent=clock()},1000);
+const ready=r=>r.picked.length&&r.dx!==null&&r.tx!==null&&r.order.length===r.c.seq.length;
+function caseView(){const r=run,c=r.c,L=LEVELS[r.level];
+const need=c.tests.filter(t=>t[2]===1).length,limit=Math.min(c.tests.length,need+L.extra),full=r.picked.length>=limit;
+show(`<p class="mut">${c.spec}, ${r.level}. Время: <span id="clock">${clock()}</span>${r.level==="Expert"?" из 3:00":""}</p><h1>${c.title}</h1>
+<div class="steps" aria-hidden="true">${[r.picked.length,r.dx!==null,r.tx!==null,r.order.length===c.seq.length].map(x=>`<i class="${x?"on":""}"></i>`).join("")}</div>
+${monitor(c.e)}
+<div class="box"><h3>Жалобы</h3><p>${c.c}</p><h3>Анамнез</h3><p>${c.h}</p><h3>Осмотр</h3><p>${c.e}</p></div>
+<h2>1. Обследования</h2>
+<p class="mut">Выбрано ${r.picked.length} из ${limit}. Отменить выбор нельзя.${r.level==="Beginner"?` Ключевых исследований: ${need}.`:""}</p>
+<div class="grid">${r.tests.map((t,i)=>`<button data-act="test" data-v="${i}" ${r.picked.includes(i)||full?"disabled":""} class="${r.picked.includes(i)?"on":""}">${t[0]}</button>`).join("")}</div>
+${r.picked.map(i=>`<div class="res"><b>${r.tests[i][0]}:</b> ${r.tests[i][1]}</div>`).join("")}
+<h2>2. Диагноз</h2><div class="grid">${btns(r.dxs.map((d,i)=>[String(i),d]),"dx",r.dx)}</div>
+<h2>3. Тактика</h2><div class="grid">${btns(r.txs.map((d,i)=>[String(i),d]),"tx",r.tx)}</div>
+<h2>4. Порядок действий</h2><p class="mut">Нажимайте шаги по очереди: от первого к последнему.</p>
+<div class="grid">${r.steps.map(i=>{const n=r.order.indexOf(i);return `<button data-act="step" data-v="${i}" class="${n<0?"":"on"}" ${n<0?"":"disabled"}>${n<0?"":n+1+". "}${c.seq[i]}</button>`}).join("")}</div>
+${r.order.length?`<p><button data-act="undo">Отменить последний шаг</button></p>`:""}
+<button class="main" data-act="finish" ${ready(r)?"":"disabled"}>Завершить случай</button>`)}
+
+function finish(){const r=run,c=r.c,m=LEVELS[r.level].mult;
+if(r.done||!ready(r))return;r.done=true;
+const got=r.picked.map(i=>r.tests[i]);
+const need=c.tests.filter(t=>t[2]===1),hit=need.filter(t=>got.includes(t)),miss=need.filter(t=>!got.includes(t));
+const extra=got.filter(t=>t[2]===0),harm=got.filter(t=>t[2]===-1);
+const testScore=Math.max(0,Math.round(30*hit.length/need.length-4*m*extra.length-12*m*harm.length));
+const dxOk=r.dxs[r.dx]===c.dx[0],txOk=r.txs[r.tx]===c.tx[0];
+let good=0,all=0;r.order.forEach((a,i)=>r.order.slice(i+1).forEach(b=>{all++;if(a<b)good++}));
+const orderScore=Math.round(20*Math.max(0,2*good/all-1));
+const late=r.level==="Expert"&&Date.now()-r.t0>180000?10:0,time=clock();
+const score=Math.max(0,testScore+(dxOk?25:0)+(txOk?25:0)+orderScore-late);
+const data=load();data.push({date:new Date().toLocaleDateString("ru-RU"),spec:c.spec,level:r.level,score});save(data);
+const names=a=>a.map(t=>t[0]).join(", ");
+const verdict=!txOk?"Главный пробел: выбор тактики. Свяжите каждое действие с механизмом угрозы жизни.":!dxOk?"Тактика верна, но диагноз не обоснован. Сопоставьте ключевые данные с дифференциальным рядом.":miss.length||harm.length||extra.length?"Диагноз и тактика верны. Отработайте выбор исследований.":"Решения точные и экономные.";
+show(`<h1>Разбор: ${c.title}</h1><div class="score">${score}/100</div><p>${verdict}</p>
+<div class="box">
+<p>Обследования: ${testScore}/30. Порядок действий: ${orderScore}/20. Время: ${time}${late?" (штраф 10 баллов)":""}</p>
+${miss.length?`<p class="warn">Пропущено: ${names(miss)}</p>`:""}
+${extra.length?`<p class="warn">Лишнее: ${names(extra)}</p>`:""}
+${harm.length?`<p class="bad">Опасно: ${names(harm)}</p>`:""}
+<p class="${dxOk?"ok":"bad"}">Диагноз: ${dxOk?25:0}/25. Правильно: ${c.dx[0]}</p>
+<p class="${txOk?"ok":"bad"}">Тактика: ${txOk?25:0}/25. Правильно: ${c.tx[0]}</p></div>
+<h2>Ваш порядок</h2><ol>${r.order.map((i,n)=>`<li class="${i===n?"ok":"warn"}">${c.seq[i]}</li>`).join("")}</ol>
+<h2>Правильная последовательность</h2><ol>${c.seq.map(s=>`<li>${s}</li>`).join("")}</ol>
+<h2>Патофизиология и клиника</h2>${c.path.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join("")}
+<button class="main" data-act="start">Пройти заново</button> <button data-go="home">Выбрать другой случай</button>`);scrollTo(0,0)}
+
+function progress(confirmClear){const d=load();
+if(!d.length)return show(`<h1>My Progress</h1><p>Результатов пока нет. Завершите первый случай, и он появится здесь.</p><button class="main" data-go="home">Выбрать случай</button>`);
+const avg=a=>Math.round(a.reduce((s,x)=>s+x.score,0)/a.length);
+show(`<h1>My Progress</h1><p>Попыток: ${d.length}. Средний балл: ${avg(d)}. Лучший: ${Math.max(...d.map(x=>x.score))}.</p>
+<div class="box">${CASES.map(c=>{const a=d.filter(x=>x.spec===c.spec);return `<p>${c.spec}: ${a.length?avg(a)+" %":"ещё не пройдено"}</p><div class="bar"><span style="width:${a.length?avg(a):0}%"></span></div>`}).join("")}</div>
+<h2>История</h2><div class="scroll"><table><tr><th>Дата</th><th>Раздел</th><th>Уровень</th><th>Балл</th></tr>${d.slice(-20).reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.spec)}</td><td>${esc(x.level)}</td><td>${Number(x.score)}</td></tr>`).join("")}</table></div>
+<button class="main" data-act="export">Скачать результаты (JSON)</button> <button class="main" data-act="${confirmClear?"clear":"ask"}">${confirmClear?"Да, удалить всю историю":"Очистить историю"}</button>`)}
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>`&#${ch.charCodeAt(0)};`);
+
+function about(){show(`<h1>About Project</h1>
+<p>MedCase AI — открытый образовательный симулятор для студентов-медиков. Цель: тренировать путь от жалобы к решению и понимать механизм каждого шага.</p>
+<p>Сейчас это набор заранее составленных случаев с прозрачными правилами оценки; языковая модель не используется.</p>
+<h3>Оценка</h3><p>Обследования — до 30 баллов, диагноз — 25, тактика — 25, порядок действий — 20. В Expert превышение 3 минут стоит 10 баллов. Штрафы за лишние и опасные исследования растут со сложностью. Порядок выбора исследований не оценивается. Эталонная последовательность упрощена: в клинике часть действий идёт параллельно.</p>
+<h3>Источники</h3><p>Guyton &amp; Hall, Robbins, Harrison's, Goodman &amp; Gilman's; рекомендации ADA/EASD, ESC, AHA/ASA, WSES, AGA, World Allergy Organization. Тексты случаев требуют проверки преподавателем; протоколы меняются.</p>
+<h3>Конфиденциальность</h3><p>Результаты хранятся только в этом браузере.</p>
+<p><a style="color:var(--acc)" href="https://github.com/zarlykovaziret99-dotcom/medcase-ai" target="_blank" rel="noopener">Репозиторий на GitHub</a></p>`)}
+
+const views={home,progress:()=>progress(false),about};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.go){views[b.dataset.go]();scrollTo(0,0);return}
+const {act,v}=b.dataset;
+queueMicrotask(()=>{if(!b.isConnected){const n=app.querySelector(`[data-act="${act}"]${v?`[data-v="${v}"]`:""}:not(:disabled)`);if(n)n.focus({preventScroll:true})}});
+if(act==="spec"){spec=v;home()}
+else if(act==="level"){level=v;home()}
+else if(act==="start")start();
+else if(act==="test"){run.picked.push(Number(v));caseView()}
+else if(act==="dx"||act==="tx"){run[act]=v;caseView()}
+else if(act==="finish")finish();
+else if(act==="step"){run.order.push(Number(v));caseView()}
+else if(act==="undo"){run.order.pop();caseView()}
+else if(act==="resume")caseView();
+else if(act==="export"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:"application/json"}));a.download="medcase-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+else if(act==="ask")progress(true);
+else if(act==="clear"){save([]);progress(false)}
+});
+home();
 </script>
-
 </body>
 </html>
