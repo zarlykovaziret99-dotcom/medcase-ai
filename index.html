@@ -1,1 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedCase AI — Clinical Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1220;
+ color:#edf3ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;
+ background:#111e32;
+ border-bottom:1px solid #263b55;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;color:#58d6bd}
+.tag{font-size:12px;color:#9eafc7}
+main{max-width:950px;margin:35px auto;padding:18px}
+h1{font-size:34px;margin-bottom:10px}
+.subtitle{color:#a8b8ce;line-height:1.6}
+.card{
+ background:#142238;
+ border:1px solid #2b405d;
+ border-radius:16px;
+ padding:23px;
+ margin-top:25px;
+}
+.label{color:#58d6bd;font-size:12px;font-weight:bold}
+h2{font-size:22px}
+.vitals{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.vital{
+ background:#1b2d46;
+ padding:15px;
+ border-radius:10px;
+}
+.vital small{display:block;color:#a8b8ce}
+button{
+ display:block;
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border-radius:10px;
+ border:1px solid #385472;
+ background:#1b304b;
+ color:white;
+ font-size:15px;
+ text-align:left;
+ cursor:pointer;
+}
+button:hover{border-color:#58d6bd}
+#result{
+ margin-top:18px;
+ padding:15px;
+ border-radius:10px;
+ background:#203b42;
+ display:none;
+ line-height:1.6;
+}
+footer{text-align:center;color:#8293aa;padding:30px}
+@media(max-width:500px){
+ h1{font-size:27px}
+ .card{padding:17px}
+}
+</style>
+</head>
+<body>
 
+<header>
+ <div class="logo">✚ MedCase AI</div>
+ <div class="tag">CLINICAL SIMULATOR v0.1</div>
+</header>
+
+<main>
+ <h1>Clinical reasoning starts here.</h1>
+ <p class="subtitle">
+ Interactive clinical case simulator for medical students.
+ Learn to examine patients, interpret findings and develop
+ clinical thinking.
+ </p>
+
+ <section class="card">
+  <div class="label">CASE 001 · INTERNAL MEDICINE</div>
+  <h2>Fever, cough and dyspnea</h2>
+
+  <p>
+  A 54-year-old patient presents with fever, cough and
+  increasing shortness of breath for three days.
+  </p>
+
+  <h3>Vital signs</h3>
+  <div class="vitals">
+   <div class="vital">
+    <small>Temperature</small>
+    <strong>38.4 °C</strong>
+   </div>
+   <div class="vital">
+    <small>Heart rate</small>
+    <strong>104/min</strong>
+   </div>
+   <div class="vital">
+    <small>Respiratory rate</small>
+    <strong>24/min</strong>
+   </div>
+   <div class="vital">
+    <small>Blood pressure</small>
+    <strong>126/78</strong>
+   </div>
+  </div>
+
+  <h3>Question 1</h3>
+  <p>What is the most appropriate first step?</p>
+
+  <button onclick="answer(1)">
+   A. Assess ABC, oxygen saturation and clinical stability.
+  </button>
+
+  <button onclick="answer(2)">
+   B. Immediately order a CT scan.
+  </button>
+
+  <button onclick="answer(3)">
+   C. Start antibiotics without examination.
+  </button>
+
+  <div id="result"></div>
+ </section>
+
+ <section class="card">
+  <div class="label">LEARNING MODULES</div>
+  <h2>Clinical training pathway</h2>
+  <p>01 — History taking</p>
+  <p>02 — Physical examination</p>
+  <p>03 — Laboratory diagnostics</p>
+  <p>04 — Instrumental diagnostics</p>
+  <p>05 — Differential diagnosis</p>
+  <p>06 — Clinical reasoning assessment</p>
+ </section>
+</main>
+
+<footer>
+ MedCase AI · Open-source medical education project
+ <br>Educational prototype — not for real clinical decisions.
+</footer>
+
+<script>
+function answer(n){
+ const r=document.getElementById("result");
+ r.style.display="block";
+
+ if(n===1){
+  r.innerHTML="<strong>Correct!</strong><br>First assess airway, breathing and circulation, measure oxygen saturation and determine whether the patient is stable. Then proceed to focused history and physical examination.";
+ }else{
+  r.innerHTML="<strong>Not quite.</strong><br>Before ordering investigations or starting treatment, assess the patient's immediate clinical stability and vital functions.";
+ }
+}
+</script>
+
+</body>
+</html>
