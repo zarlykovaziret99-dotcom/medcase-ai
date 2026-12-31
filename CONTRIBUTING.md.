@@ -1,0 +1,105 @@
+# Contributing to MedCase AI
+
+Thank you for helping improve MedCase AI, an educational clinical case simulator. Developers, medical students, and clinicians are welcome.
+
+## Ways to contribute
+
+- Report a bug or a medical inaccuracy
+- Suggest a feature or improvement
+- Propose a new clinical case
+- Improve documentation or translations
+- Submit code changes
+
+## Reporting bugs
+
+Search the [existing issues](https://github.com/zarlykovaziret99-dotcom/medcase-ai/issues) first. If none matches, open a new one and include:
+
+- what you did, step by step;
+- what you expected and what happened;
+- browser, operating system, and device;
+- the case and difficulty level, if relevant;
+- screenshots, if helpful.
+
+For a medical inaccuracy, quote the text in question, explain the problem, and cite a source.
+
+## Suggesting changes
+
+Open an issue that describes the problem, your proposed solution, and who benefits. For large changes, please discuss them in an issue before writing code.
+
+## Development
+
+The application is a single `index.html` file using HTML, CSS, and vanilla JavaScript. There is no build step or package installation.
+
+1. Fork the repository.
+2. Clone your fork:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/medcase-ai.git
+   cd medcase-ai
+   ```
+
+3. Create a branch:
+
+   ```bash
+   git checkout -b fix/short-description
+   ```
+
+4. Edit the files and open `index.html` in a browser to test.
+
+Please:
+
+- keep the project free of paid APIs, API keys, and server requirements;
+- follow the style of the surrounding code;
+- check desktop and mobile layouts;
+- check keyboard navigation for interface changes;
+- complete the affected cases from start to debrief.
+
+## Submitting a Pull Request
+
+1. Commit your changes with a clear message.
+2. Push your branch to your fork.
+3. Open a Pull Request against the original repository.
+4. Describe what changed, why, and how you tested it.
+5. Link related issues and add screenshots for visual changes.
+
+Keep each Pull Request focused on one topic.
+
+## Proposing clinical cases
+
+You can propose a case in an issue, without writing code. Include:
+
+- discipline and suggested difficulty;
+- learning objectives;
+- complaints, history, and examination findings;
+- investigations and results, marking which are essential, optional, unnecessary, or harmful;
+- the correct diagnosis and plausible alternatives;
+- the correct management, incorrect options, and order of actions;
+- pathophysiology from the molecular to the systemic level, and clinical reasoning;
+- sources.
+
+Use fictional or composite patients only. Never submit real patient records, images, or other identifiable information.
+
+## Medical sources and expert review
+
+All medical content must be supported by **verifiable sources**, such as current clinical guidelines, standard textbooks, or peer-reviewed research.
+
+- Give the title, organization or authors, year, and a DOI or link where available.
+- Indicate which claim each source supports.
+- State clearly when sources disagree or evidence is uncertain.
+- Do not copy copyrighted text, questions, or images without permission.
+
+New or changed medical content **must be reviewed by a qualified expert** in the relevant field before it is merged. In the Pull Request, state whether this review has taken place. Content that has not been reviewed should be identified as such and not merged.
+
+Existing cases have not yet been formally reviewed, and help with this is especially welcome.
+
+## Improving documentation
+
+Corrections, clearer instructions, and translations are welcome. Documentation should describe only features that exist; label planned features as planned.
+
+## Conduct
+
+Be respectful, give constructive feedback, and assume good intentions.
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the project's [MIT License](LICENSE).
